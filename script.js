@@ -132,108 +132,74 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Contact form handling
+    // Contact form handling with Formspree
     const quoteForm = document.querySelector('.quote-form');
     if (quoteForm) {
-        quoteForm.addEventListener('submit', function(e) {
+        quoteForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+
             // Get form data
             const formData = new FormData(this);
             const data = Object.fromEntries(formData);
-            
+
             // Basic form validation
             const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'address', 'services'];
             let isValid = true;
             let errorMessage = '';
-            
+
             requiredFields.forEach(field => {
                 if (!data[field]) {
                     isValid = false;
                     errorMessage += `${field.charAt(0).toUpperCase() + field.slice(1)} is required.\n`;
                 }
             });
-            
+
             // Email validation
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (data.email && !emailRegex.test(data.email)) {
                 isValid = false;
                 errorMessage += 'Please enter a valid email address.\n';
             }
-            
+
             // Phone validation (basic)
             const phoneRegex = /[\d\s\(\)\-\+]/;
             if (data.phone && data.phone.replace(/[\d\s\(\)\-\+]/g, '').length > 0) {
                 isValid = false;
                 errorMessage += 'Please enter a valid phone number.\n';
             }
-            
+
             if (!isValid) {
                 alert('Please fix the following errors:\n\n' + errorMessage);
                 return;
             }
-            
-            // Create email content
-            const subject = `Lawn Care Quote Request - ${data.firstName} ${data.lastName}`;
-            const serviceLabels = {
-                'mowing': 'Weekly Lawn Mowing',
-                'landscape': 'Landscape Maintenance',
-                'fertilization': 'Fertilization & Treatment',
-                'cleanup': 'Seasonal Cleanup',
-                'multiple': 'Multiple Services',
-                'custom': 'Custom Package'
-            };
-            
-            const sizeLabels = {
-                'small': 'Small (Under 1/4 acre)',
-                'medium': 'Medium (1/4 - 1/2 acre)',
-                'large': 'Large (1/2 - 1 acre)',
-                'xlarge': 'Extra Large (1+ acres)'
-            };
-            
-            const body = `New Lawn Care Quote Request
-            
-Customer Information:
-• Name: ${data.firstName} ${data.lastName}
-• Email: ${data.email}
-• Phone: ${data.phone}
-• Property Address: ${data.address}
 
-Service Details:
-• Service Requested: ${serviceLabels[data.services] || data.services || 'Not specified'}
-• Property Size: ${sizeLabels[data.propertySize] || data.propertySize || 'Not specified'}
+            // Show loading state
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
 
-Additional Details:
-${data.message || 'No additional details provided'}
-
----
-This request was submitted through the M&M Lawn Service website contact form.`;
-            
-            // Create mailto links (primary and CC)
-            const mailtoLink = `mailto:mmlawn60@gmail.com?cc=yviea2013@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            
-            // Try to open email client
             try {
-                window.location.href = mailtoLink;
-                
-                // Show success message
-                setTimeout(() => {
-                    alert('Thank you for your quote request! Your email client should open with the message ready to send. We\'ll respond within 2 hours during business hours.');
+                const response = await fetch('https://formspree.io/f/xvzdwwon', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    alert('Thank you for your quote request! We\'ll respond within 2 hours during business hours.');
                     this.reset();
-                }, 500);
-                
+                } else {
+                    throw new Error('Form submission failed');
+                }
             } catch (error) {
-                // Fallback: show the information to copy
-                alert(`Thank you for your quote request! Please email us at mmlawn60@gmail.com with the following information:
-
-Name: ${data.firstName} ${data.lastName}
-Email: ${data.email}
-Phone: ${data.phone}
-Address: ${data.address}
-Service: ${serviceLabels[data.services] || data.services}
-Property Size: ${sizeLabels[data.propertySize] || data.propertySize}
-
-Additional Details: ${data.message || 'None'}`);
+                alert('Sorry, there was an error sending your request. Please call us at (254) 855-2953 or email mmlawn60@gmail.com directly.');
+            } finally {
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
             }
         });
     }
