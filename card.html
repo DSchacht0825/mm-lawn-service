@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Margarito Martinez | M&amp;M Lawn Service</title>
+<meta name="description" content="Call, text, email or pay Margarito Martinez at M&amp;M Lawn Service in Waco, TX.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.mmlawnservice.com/card">
+<meta name="theme-color" content="#065f46">
+<meta property="og:title" content="Margarito Martinez | M&amp;M Lawn Service">
+<meta property="og:description" content="Lawn care and landscaping in Waco, TX. Call, text or save the contact.">
+<meta property="og:url" content="https://www.mmlawnservice.com/card">
+<meta property="og:image" content="https://www.mmlawnservice.com/images/card/lawn.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/images/card/contact.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--green:#22c55e;--deep:#065f46;--mint:#ecfdf3;--ink:#1f2937;--soft:#4b5563;--line:#d5e8dc}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--mint);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+main{max-width:480px;margin:auto;background:#fff;min-height:100vh;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+#lawn{position:relative;height:clamp(200px,30vh,270px);background:#5a9e2b url(/images/card/lawn.jpg) 50% 72%/cover;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#grass{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+#hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:#fff;color:var(--deep);font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.gone{opacity:0;visibility:hidden}
+header{text-align:center;padding:24px 20px 4px}
+#logo{display:block;width:min(250px,70%);height:auto;margin:0 auto 18px}
+h1{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+header p{color:var(--soft);margin-top:6px;text-wrap:balance}
+section{padding:20px 20px 16px}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-bottom:10px;border-radius:16px;font-weight:700;font-size:17px;transition:transform .15s}
+#pay{background:var(--green);color:#052e1c}
+#save{background:var(--deep);color:#fff}
+#pay small{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tile{display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;border-radius:16px;background:var(--mint);color:var(--deep);font-weight:600;font-size:15px;transition:transform .15s}
+.big:active,.tile:active,#site:active{transform:scale(.97)}
+.row{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.row a{flex:1;padding:14px 0;overflow-wrap:anywhere}
+.row button{min-height:44px;padding:0 0 0 14px;color:var(--deep);font-weight:600;font-size:15px}
+#site{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 20px;padding:18px 20px;border-radius:16px;background:var(--mint);color:var(--deep);transition:transform .15s}
+#site b{display:block;font-size:18px}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;padding:14px 20px 0;color:var(--deep);font-size:15px}
+.foot>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0;font-weight:600}
+dialog{margin:auto;width:min(340px,calc(100vw - 32px));border:0;border-radius:22px;padding:22px;text-align:center;color:var(--ink)}
+dialog::backdrop{background:#052e1cb3}
+.tabs{display:flex;background:var(--mint);border-radius:14px;padding:4px;margin:14px 0}
+.tabs button{flex:1;min-height:44px;border-radius:11px;font-size:15px;font-weight:600;color:var(--deep)}
+.tabs [aria-pressed=true]{background:var(--deep);color:#fff}
+#qr svg{width:100%;height:auto;stroke:none;display:block}
+#close{min-height:44px;padding:0 24px;color:var(--deep);font-weight:600}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:24px;font-weight:500;font-size:15px;transition:transform .25s;white-space:nowrap;opacity:0}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){body{padding:32px 0}main{min-height:0;border-radius:24px;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div id="lawn" role="img" aria-label="A freshly mowed lawn in front of a house">
+    <canvas id="grass"></canvas>
+    <div id="hint">Swipe to mow the lawn</div>
+  </div>
+  <header>
+    <img id="logo" src="/images/card/logo.png" alt="M&amp;M Lawn Services" width="720" height="273">
+    <h1>Margarito Martinez</h1>
+    <p>Lawn care and landscaping in Waco and Central Texas</p>
+  </header>
+  <section>
+    <a class="big" id="pay" href="https://cash.app/$MargaritoMartinez75" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6.500 15h4"/></svg><span>Pay with Cash App<small>$MargaritoMartinez75</small></span></a>
+    <a class="big" id="save" href="/margarito-martinez.vcf"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.500 0 2.800.3 4 .9M18 14v6M15 17h6"/></svg>Add to contacts</a>
+    <div class="tiles">
+      <a class="tile" href="tel:+12542148531"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a>
+      <a class="tile" href="sms:+12542148531"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>Text</a>
+      <a class="tile" href="mailto:mmlawn60@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+    </div>
+    <div class="row"><a href="tel:+12542148531">(254) 214-8531</a><button data-copy="+12542148531" aria-label="Copy phone number">Copy</button></div>
+    <div class="row"><a href="mailto:mmlawn60@gmail.com">mmlawn60@gmail.com</a><button data-copy="mmlawn60@gmail.com" aria-label="Copy email address">Copy</button></div>
+  </section>
+  <a id="site" href="https://www.mmlawnservice.com/"><span><b>Visit the website</b>www.mmlawnservice.com</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  <div class="foot">
+    <a href="https://www.facebook.com/profile.php?id=100065095686797" target="_blank" rel="noopener">Facebook</a>
+    <button id="showqr">QR code</button>
+    <button id="share">Share card</button>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Scan with a phone</h2><div class="tabs"><button data-q="card">This card</button><button data-q="pay">Cash App</button></div><div id="qr"></div><button id="close">Close</button></dialog>
+<div id="toast" role="status"></div>
+<script src="/images/card/qrcode.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), CARD='https://www.mmlawnservice.com/card';
+let tt; const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Press and hold to copy instead')}};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'Copied'));
+const qr=k=>{
+  const q=qrcode(0,'M');q.addData(k==='pay'?$('pay').href:CARD);q.make();
+  $('qr').innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});
+  document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));
+};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>qr(b.dataset.q));
+$('showqr').onclick=()=>{qr('card');$('dlg').showModal()};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('share').onclick=async()=>{
+  if(!navigator.share)return copy(CARD,'Link copied');
+  try{await navigator.share({title:document.title,url:CARD})}catch(e){if(e.name!=='AbortError')copy(CARD,'Link copied')}
+};
+
+// Tall grass over the lawn; swiping mows it
+const box=$('lawn'),cv=$('grass'),g=cv.getContext('2d'),COLS=20; let w,h,cut,last,done;
+const grow=()=>{
+  const d=Math.min(devicePixelRatio||1,2);w=box.clientWidth;h=box.clientHeight;
+  cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);g.lineCap='round';
+  const top=h*.62,tones=['#14532d','#166534','#15803d','#3f8f2f','#5aa83a'];
+  g.fillStyle='#166534';g.fillRect(0,top+22,w,h);
+  for(let i=0;i<w*5;i++){
+    const t=i/(w*5),y=top+26+t*(h-top),x=Math.random()*w,l=20+Math.random()*24+t*14,b=(Math.random()-.5)*18;
+    g.strokeStyle=tones[Math.random()*5|0];g.lineWidth=1.200+t*1.600;
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x,y-l*.6,x+b,y-l);g.stroke();
+  }
+  cut=new Set();last=null;done=false;
+};
+const mow=e=>{
+  if(done)return;
+  const b=box.getBoundingClientRect(),x=e.clientX-b.left,p=last??x,a=Math.min(p,x)-26,z=Math.max(p,x)+26;
+  g.clearRect(a,0,z-a,h);
+  for(let c=0;c<COLS;c++){const m=(c+.5)*w/COLS;if(m>=a&&m<=z)cut.add(c)}
+  last=x;$('hint').classList.add('gone');
+  if(cut.size>COLS*.8){done=true;cv.classList.add('gone')}
+};
+box.onpointerdown=e=>{last=null;mow(e)};
+box.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)mow(e)};
+box.onpointerleave=box.onpointercancel=()=>last=null;
+addEventListener('resize',()=>{if(box.clientWidth!==w&&!done)grow()});
+grow();
+}
+</script>
+</body>
+</html>
