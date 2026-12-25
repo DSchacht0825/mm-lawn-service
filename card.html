@@ -37,7 +37,8 @@ svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-bottom:10px;border-radius:16px;font-weight:700;font-size:17px;transition:transform .15s}
 #pay{background:var(--green);color:#052e1c}
 #save{background:var(--deep);color:#fff}
-#pay small{display:block;font-weight:500;font-size:14px;line-height:1.3}
+#venmo{background:#0068c9;color:#fff}
+.big small{display:block;font-weight:500;font-size:14px;line-height:1.3}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .tile{display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;border-radius:16px;background:var(--mint);color:var(--deep);font-weight:600;font-size:15px;transition:transform .15s}
 .big:active,.tile:active,#site:active{transform:scale(.97)}
@@ -74,6 +75,7 @@ dialog::backdrop{background:#052e1cb3}
   </header>
   <section>
     <a class="big" id="pay" href="https://cash.app/$MargaritoMartinez75" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6.500 15h4"/></svg><span>Pay with Cash App<small>$MargaritoMartinez75</small></span></a>
+    <a class="big" id="venmo" href="https://venmo.com/u/Margarito-Martinez-20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6.500 15h4"/></svg><span>Pay with Venmo<small>@Margarito-Martinez-20</small></span></a>
     <a class="big" id="save" href="/margarito-martinez.vcf"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.500 0 2.800.3 4 .9M18 14v6M15 17h6"/></svg>Add to contacts</a>
     <div class="tiles">
       <a class="tile" href="tel:+12542148531"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a>
@@ -90,7 +92,7 @@ dialog::backdrop{background:#052e1cb3}
     <button id="share">Share card</button>
   </div>
 </main>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Scan with a phone</h2><div class="tabs"><button data-q="card">This card</button><button data-q="pay">Cash App</button></div><div id="qr"></div><button id="close">Close</button></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Scan with a phone</h2><div class="tabs"><button data-q="card">This card</button><button data-q="pay">Cash App</button><button data-q="venmo">Venmo</button></div><div id="qr"></div><button id="close">Close</button></dialog>
 <div id="toast" role="status"></div>
 <script src="/images/card/qrcode.js"></script>
 <script>
@@ -100,7 +102,7 @@ let tt; const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Press and hold to copy instead')}};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'Copied'));
 const qr=k=>{
-  const q=qrcode(0,'M');q.addData(k==='pay'?$('pay').href:CARD);q.make();
+  const q=qrcode(0,'M');q.addData(k==='card'?CARD:$(k).href);q.make();
   $('qr').innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});
   document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));
 };
